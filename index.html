@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Factorial en JavaScript</title>
+</head>
+<body>
+  <h2>Calculadora de Factorial</h2>
+  <input type="text" id="numero" placeholder="Ingresa un número">
+  <button id="calcular">Calcular</button>
+  <p id="resultado"></p>
+
+  <script>
+    
+    function calcularFactorial(n) {
+      if (n === 0 || n === 1) return 1;
+      let factorial = 1;
+      for (let i = 2; i <= n; i++) {
+        factorial *= i;
+      }
+      return factorial;
+    }
+
+    document.getElementById("calcular").addEventListener("click", function() {
+      let input = document.getElementById("numero").value.trim();
+
+      let numero = Number(input);
+
+      const resultado = calcularFactorial(numero);
+
+      console.log(`El factorial de ${numero} es ${resultado}`);
+      document.getElementById("resultado").textContent = `El factorial de ${numero} es ${resultado}`;
+    });
+  </script>
+</body>
+</html>
